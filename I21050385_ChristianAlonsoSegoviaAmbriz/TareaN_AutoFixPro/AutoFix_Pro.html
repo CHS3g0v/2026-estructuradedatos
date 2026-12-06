@@ -1,0 +1,512 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>AutoFix Pro</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e5ebe9;color:#1b2229;font-family:Calibri,Arial,sans-serif}main{position:absolute;left:50%;top:47%;width:1440px;height:810px;transform-origin:center}section{display:none;background:#f9faf5;height:810px;padding:55px 76px;flex-direction:column;justify-content:center;position:relative}section.active{display:flex}article{font-size:30px;line-height:1.35}h1{font-size:56px;letter-spacing:-2px;line-height:1.06;margin:0 0 28px}h1:after{content:"";display:block;width:310px;border-bottom:3px solid #80b5aa;margin-top:20px}p{margin:16px 0}li{margin:17px 0}li::marker,strong{color:#235f57}table{width:100%;border-collapse:collapse;font-size:.9em}td,th{padding:12px 16px;border-bottom:1px solid #aec9c2;text-align:left}th{background:#dcebe5}code{font:inherit;overflow-wrap:anywhere}footer{position:absolute;bottom:22px;color:#516860;font-size:17px}section:first-child h1{font-size:105px}section:first-child ul{columns:2;list-style:none;padding:0;font-size:26px}section:first-child li{margin:0 0 10px}section:nth-child(6) table{font-size:22px;table-layout:fixed}section:nth-child(6) th:nth-child(3){width:30%}section:nth-child(7) td{padding:6px 15px}svg{width:100%;height:485px}section:nth-child(8) p{font-size:21px}nav{position:fixed;bottom:1%;width:100%;text-align:center}button{background:#204e48;color:white;border:none;padding:7px 15px;cursor:pointer;font-size:15px;border-radius:5px}dialog{max-width:min(850px,90vw);max-height:85vh;padding:32px;font-size:20px;line-height:1.5;border:0}dialog::backdrop{background:#142725aa}dialog button{position:sticky;top:0;float:right}aside{display:none}@page{size:1440px 810px;margin:0}@media print{main{position:static;transform:none!important}section{display:flex;break-after:page}nav,dialog{display:none}}
+</style><main><section><article><h1>AutoFix Pro</h1><p>Instituto Tecnológico Superior de Monclova</p>
+<p><strong>Sistema de Gestión y Análisis de Mantenimiento
+Automotriz</strong><br />
+<code>TallerMecanicoApp</code></p>
+<p><strong>Materia</strong> · Estructura de Datos<br />
+<strong>Docente</strong> · Jesús Alejandro Ramos Nolazco</p>
+<p><strong>Integrantes del equipo</strong></p>
+<ul>
+<li>Marcos Daniel Loera Sanchez</li>
+<li>Camila Abigail Ayala Moreno</li>
+<li>Yohan Alberto Suarez Barrera</li>
+<li>Christian Alonso Segovia Ambriz</li>
+<li>Mia Monserrath Ortiz Villanueva</li>
+</ul>
+</article><aside><p>Presentamos AutoFix Pro, una aplicación de escritorio que sigue el
+trabajo de un taller desde que recibe el vehículo hasta que lo entrega.
+Vamos a mostrar cómo se conserva ese historial y cómo se aprovecha para
+entender costos, detectar fallas recurrentes y anticipar servicios.</p>
+</aside><footer>AutoFix Pro　 /　 Estructura de Datos　　 1 / 10</footer></section><section><article><h1>Los seis módulos del taller</h1><p><strong>Del ingreso del vehículo al análisis de su
+historial.</strong></p>
+<p>AutoFix Pro centraliza la operación del taller. Convierte los
+servicios registrados en indicadores, reportes de fallas y alertas de
+mantenimiento preventivo.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Módulo</th>
+<th>Qué permite hacer</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Dashboard</strong></td>
+<td>Ver autos en taller, entradas del día y órdenes listas para
+entrega.</td>
+</tr>
+<tr class="even">
+<td><strong>Órdenes</strong></td>
+<td>Consultar el avance, registrar diagnósticos y documentar
+reparaciones.</td>
+</tr>
+<tr class="odd">
+<td><strong>Vehículos y Clientes</strong></td>
+<td>Registrar y consultar los datos de cada unidad y su
+propietario.</td>
+</tr>
+<tr class="even">
+<td><strong>Mantenimiento</strong></td>
+<td>Consultar y agregar reglas de servicio por marca, modelo y
+kilometraje.</td>
+</tr>
+<tr class="odd">
+<td><strong>Inventario</strong></td>
+<td>Consultar existencias, registrar piezas y simular pedidos de
+refacciones.</td>
+</tr>
+<tr class="even">
+<td><strong>Reportes</strong></td>
+<td>Consultar costos, fallas, alertas y cola de atención. Exportar a
+TXT.</td>
+</tr>
+</tbody>
+</table>
+</article><aside><p>La interfaz está hecha en C# con .NET 10 Windows Forms. Podemos
+seguir una orden desde el Dashboard o desde Órdenes. El buscador
+superior consulta un índice en memoria por placa, VIN o teléfono y
+permite abrir fichas o la última orden del vehículo. En Reportes, los
+costos y el ranking corresponden al periodo de entrega seleccionado. Las
+alertas preventivas y la cola reflejan los datos actuales del origen
+elegido.</p>
+<p>Navegación e indicadores en Form1.cs (TallerMecanicoApp/Form1.cs) ·
+Cálculo y exportación en UC_Reportes.cs
+(TallerMecanicoApp/UC_Reportes.cs)</p>
+</aside><footer>AutoFix Pro　 /　 Estructura de Datos　　 2 / 10</footer></section><section><article><h1>Problemas de los registros dispersos</h1><p><strong>Escenario de partida · Libretas y archivos de Excel
+aislados</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Problema</th>
+<th>Consecuencia en el taller</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><strong>Pérdida de trazabilidad técnica</strong></td>
+<td>Cuesta reconstruir el historial por vehículo y kilometraje,
+identificar fallas repetidas y saber cuándo toca el siguiente
+servicio.</td>
+</tr>
+<tr class="even">
+<td><strong>Desabasto y descontrol de inventario</strong></td>
+<td>El consumo de piezas queda separado de la orden. Una refacción
+crítica puede agotarse sin un pedido registrado.</td>
+</tr>
+<tr class="odd">
+<td><strong>Falta de visibilidad financiera</strong></td>
+<td>Es difícil separar y sumar con exactitud la mano de obra y las
+refacciones de cada reparación.</td>
+</tr>
+<tr class="even">
+<td><strong>Mantenimiento reactivo</strong></td>
+<td>La atención se dispara cuando el vehículo ya presenta una falla, sin
+alertas para programar el servicio.</td>
+</tr>
+</tbody>
+</table>
+</article><aside><p>Pensemos en un auto que vuelve por sobrecalentamiento. Si la
+reparación anterior quedó en una libreta y las piezas se capturaron en
+otro archivo, hay que reconstruir qué se cambió, cuánto costó y a qué
+kilometraje se hizo. Cuando ese trabajo se registra en una misma orden,
+el siguiente diagnóstico tiene un antecedente y el taller puede estimar
+cuándo conviene revisar el sistema otra vez.</p>
+</aside><footer>AutoFix Pro　 /　 Estructura de Datos　　 3 / 10</footer></section><section><article><h1>Oportunidades para los talleres locales</h1><p><strong>Una solución de escritorio para talleres locales y PyMEs
+automotrices</strong></p>
+<ul>
+<li><strong>Digitalizar la atención</strong> con un flujo guiado de
+recepción a entrega.</li>
+<li><strong>Actualizar existencias al registrar consumos y
+recepciones</strong> y simular pedidos de refacciones agotadas mediante
+una cola.</li>
+<li><strong>Ofrecer servicio preventivo personalizado</strong> por
+marca, modelo y kilometraje.</li>
+<li><strong>Preparar el crecimiento</strong> con capas separadas que
+facilitan incorporar una API o servicios en la nube en una versión
+futura.</li>
+</ul>
+</article><aside><p>El taller puede empezar con los registros que ya usa en recepción. Al
+consumir una pieza en la orden, la existencia se actualiza en SQL
+Server. Si falta una pieza, el personal puede encolarla y simular su
+recepción. Los pedidos pendientes se mantienen durante la sesión y las
+existencias recibidas quedan guardadas. Los avisos se calculan con
+reglas del catálogo y el historial del vehículo. Eso permite ofrecer al
+cliente una revisión programada con una razón concreta, como el
+kilometraje restante para el siguiente servicio.</p>
+<p>Recepción de pedidos en ColaPedidosRefacciones.cs
+(TallerMecanicoApp/Services/ColaPedidosRefacciones.cs) · Reglas y
+alertas en AnalisisPreventivo.cs
+(TallerMecanicoApp/Services/Analisis/AnalisisPreventivo.cs)</p>
+</aside><footer>AutoFix Pro　 /　 Estructura de Datos　　 4 / 10</footer></section><section><article><h1>Las cinco etapas de una orden</h1><p><strong>Recibido → En Diagnóstico → En Reparación → Listo para
+Entrega → Entregado</strong></p>
+<ul>
+<li><strong>Entrada</strong> · Kilometraje igual o superior a la última
+lectura registrada.</li>
+<li><strong>Entrega</strong> · Diagnóstico técnico guardado y edición
+bloqueada al cerrar.</li>
+<li><strong>Consumo de piezas</strong> · Descuento de stock y registro
+del consumo en una sola transacción SQL.</li>
+</ul>
+</article><aside><p>La orden tiene un único estado siguiente.
+<code>OrdenServicio.SiguienteEstado</code> define la secuencia y
+<code>CambiarEstado()</code> rechaza saltos y exige un diagnóstico con
+contenido para entregar. <code>OrdenRepository.EjecutarEdicion()</code>
+bloquea la orden durante la escritura y vuelve a verificar que esté
+abierta. Esto protege el cierre incluso si se intenta desde dos
+ventanas.</p>
+<p>Cuando se agrega una refacción, <code>AgregarRefaccion()</code>
+ejecuta el descuento y registra la línea dentro de la misma transacción.
+<code>DescontarStock()</code> actualiza la existencia únicamente si
+alcanza para la cantidad solicitada. Si cualquier parte falla, la
+operación se revierte y la existencia queda íntegra.</p>
+<p>OrdenServicio.cs (TallerMecanicoApp/Models/OrdenServicio.cs) ·
+OrdenRepository.cs (TallerMecanicoApp/Repositories/OrdenRepository.cs) ·
+InventarioRepository.cs
+(TallerMecanicoApp/Repositories/InventarioRepository.cs)</p>
+</aside><footer>AutoFix Pro　 /　 Estructura de Datos　　 5 / 10</footer></section><section><article><h1>Estructuras de datos y complejidad</h1><table style="font-size:20px;line-height:1.18"><thead><tr><th style="width:21%;padding:10px">Estructura en memoria</th><th style="width:16%;padding:10px">Uso en el sistema</th><th style="width:34%;padding:10px">Tiempo (Velocidad de ejecución)</th><th style="width:29%;padding:10px">Espacio (Uso de memoria RAM)</th></tr></thead><tbody><tr><td style="padding:8px 10px"><b style="font-size:18px">List&lt;<wbr>OrdenServicio&gt;</b></td><td style="padding:8px 10px">Filtrar entregas y sumar costos</td><td style="padding:8px 10px"><strong style="font-size:18px">O(n + d) · Lineal</strong><br>Recorre n órdenes y d líneas de costo de las entregas del periodo.</td><td style="padding:8px 10px"><strong style="font-size:18px">O(n) · Lineal</strong><br>La lista guarda las n órdenes que se van a filtrar.</td></tr><tr><td style="padding:8px 10px"><b style="font-size:18px">Queue&lt;<wbr>PedidoRefaccion&gt;</b></td><td style="padding:8px 10px">Recibir el primer pedido pendiente (FIFO)</td><td style="padding:8px 10px"><strong style="font-size:18px">O(1) · Constante</strong><br>Retira el primero sin mover los demás. Encolar cuesta O(1) amortizado.</td><td style="padding:8px 10px"><strong style="font-size:18px">O(q) · Lineal</strong><br>La memoria crece con los q pedidos en espera.</td></tr><tr><td style="padding:8px 10px"><b style="font-size:18px">Queue&lt;<wbr>OrdenServicio&gt;</b></td><td style="padding:8px 10px">Asignar turnos por orden de llegada</td><td style="padding:8px 10px"><strong style="font-size:18px">O(v + r log r) al preparar · O(1) por turno</strong><br>Revisa v vehículos y ordena r llegadas. Retirar cada turno cuesta lo mismo.</td><td style="padding:8px 10px"><strong style="font-size:18px">O(v + r) · Lineal</strong><br>Guarda v vehículos y r órdenes recibidas.</td></tr><tr><td style="padding:8px 10px"><b style="font-size:18px">Dictionary&lt;<wbr>int, List&lt;<wbr>ServicioRealizado&gt;&gt;</b></td><td style="padding:8px 10px">Localizar el historial por vehículo</td><td style="padding:8px 10px"><strong style="font-size:18px">O(h) al crear · O(1) promedio al buscar</strong><br>Indexa h servicios y localiza el historial por la clave del vehículo.</td><td style="padding:8px 10px"><strong style="font-size:18px">O(h) · Lineal</strong><br>El índice reúne los h servicios del historial.</td></tr><tr><td style="padding:8px 10px"><b style="font-size:18px">Dictionary&lt;<wbr>(Sistema, TipoFalla), …&gt;</b></td><td style="padding:8px 10px">Agrupar fallas y ordenar el ranking</td><td style="padding:8px 10px"><strong style="font-size:18px">O(d + f) esperado · O(k log k) al ordenar</strong><br>Recorre d líneas de costo y f fallas. Luego ordena los k grupos.</td><td style="padding:8px 10px"><strong style="font-size:18px">O(k + u) · Lineal</strong><br>Guarda k grupos y hasta u fallas con costos vinculados en una sola orden.</td></tr><tr><td style="padding:8px 10px"><b style="font-size:18px">List&lt;<wbr>ReglaMantenimiento&gt; ordenada</b></td><td style="padding:8px 10px">Detectar servicios próximos o vencidos</td><td style="padding:8px 10px"><strong style="font-size:18px">O(m log m) al ordenar · O(log m) al buscar</strong><br>Ordena m reglas por kilometraje. Cada comparación descarta la mitad restante.</td><td style="padding:8px 10px"><strong style="font-size:18px">O(m) en la lista · O(1) auxiliar</strong><br>Guarda m reglas. La búsqueda usa una cantidad fija de memoria adicional.</td></tr></tbody></table><p style="font-size:20px;margin-bottom:0"><i>Tiempo = cantidad de operaciones según el crecimiento de datos | Espacio = memoria RAM adicional requerida</i></p>
+</article><aside><p>Una búsqueda secuencial puede revisar todos los registros antes de encontrar el que necesitamos.<br>
+Dictionary usa el ID del vehículo para localizar su historial en O(1) en promedio.<br>
+Queue retira en O(1) el primer pedido pendiente, sin recorrer la fila para saber quién sigue.<br>
+BinarySearch descarta la mitad de las m reglas ordenadas en cada paso y encuentra el límite de las alertas en O(log m).</p><hr><ul>
+<li><strong>Listas y ranking.</strong>
+<code>ServicioReportes.Generar()</code> recorre las órdenes y calcula el
+total y promedio de las entregadas en el periodo.
+<code>AcumularFallas()</code> suma los costos vinculados por ID de falla
+y agrupa por sistema y tipo. Después se ordenan los grupos por
+incidencias y costo atribuido. Una línea de costo general sí se suma a
+la orden.</li>
+<li><strong>Dos colas FIFO.</strong>
+<code>ColaPedidosRefacciones.RecibirSiguiente()</code> consulta la
+cabecera, confirma la recepción en SQL y luego desencola.
+<code>ServicioReportes.ConstruirCola()</code> ordena las órdenes en
+<strong>Recibido</strong> por fecha y folio, las encola y genera los
+turnos visibles. El costo de la escritura SQL se mide aparte de las
+operaciones de la cola.</li>
+<li><strong>Historial y búsqueda binaria.</strong>
+<code>AnalisisPreventivo.IndexarHistorial()</code> permite localizar el
+historial de una unidad por su ID. <code>GenerarAlertas()</code> ordena
+las reglas por <strong>km del último servicio + intervalo</strong>.
+<code>BinarySearch()</code> busca el primer objetivo mayor que el
+kilometraje actual más 500 km. El corte incluye todos los servicios
+vencidos o próximos. Emitir <code>a</code> avisos suma <code>O(a)</code>
+antes de ordenar el resultado final.</li>
+<li><strong>Variables.</strong> <code>n</code> órdenes, <code>d</code>
+líneas de costo de las entregas analizadas, <code>q</code> pedidos
+pendientes, <code>r</code> órdenes recibidas, <code>v</code> vehículos,
+<code>h</code> servicios históricos, <code>f</code> fallas,
+<code>k</code> grupos del ranking, <code>u</code> máximo de fallas con
+costos vinculados en una orden y <code>m</code> reglas aplicables a un
+vehículo.</li>
+</ul>
+<p>ServicioReportes.cs
+(TallerMecanicoApp/Services/Analisis/ServicioReportes.cs) ·
+AnalisisPreventivo.cs
+(TallerMecanicoApp/Services/Analisis/AnalisisPreventivo.cs) ·
+ColaPedidosRefacciones.cs
+(TallerMecanicoApp/Services/ColaPedidosRefacciones.cs)</p>
+</aside><footer>AutoFix Pro　 /　 Estructura de Datos　　 6 / 10</footer></section><section><article><h1>Base de datos y clases de la aplicación</h1><p><strong>SQL Server · <code>TallerMecanicoDB</code> · 11 tablas
+normalizadas</strong></p>
+<table>
+<thead>
+<tr class="header">
+<th>Operación · 5 tablas</th>
+<th>Diagnóstico y costos · 6 tablas</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>Clientes</code></td>
+<td><code>SistemasAutomotrices</code></td>
+</tr>
+<tr class="even">
+<td><code>Vehiculos</code></td>
+<td><code>TiposFalla</code></td>
+</tr>
+<tr class="odd">
+<td><code>OrdenesServicio</code></td>
+<td><code>OrdenFallas</code></td>
+</tr>
+<tr class="even">
+<td><code>Inventario</code></td>
+<td><code>OrdenManoObra</code></td>
+</tr>
+<tr class="odd">
+<td><code>CatalogoMantenimiento</code></td>
+<td><code>OrdenRefacciones</code></td>
+</tr>
+<tr class="even">
+<td></td>
+<td><code>MantenimientosRealizados</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Operación</strong> · WinForms → Repositorios → SQL
+Server<br />
+<strong>Análisis</strong> · Modelos tipados → Servicios de análisis →
+Reportes</p>
+</article><aside><ul>
+<li><strong><code>Models/</code></strong> representa conceptos del
+taller. <code>OrdenServicio</code> controla la transición de estados y
+calcula su total. <code>ReglaMantenimiento</code> y
+<code>ServicioRealizado</code> determinan el kilometraje objetivo.</li>
+<li><strong><code>Repositories/</code></strong> encapsula las consultas
+y transacciones de SQL Server. <code>DbConfig.CrearConexion()</code>
+centraliza la conexión. <code>ReportesRepository.Cargar()</code> lee
+fallas, trabajos y refacciones en conjuntos separados, evitando
+multiplicar importes al ensamblar el detalle.</li>
+<li><strong><code>Services/Analisis/</code></strong> recibe colecciones
+tipadas, agrupa fallas y genera métricas, alertas y turnos. La misma
+lógica puede ejecutarse con la base de datos o con datos ficticios.</li>
+</ul>
+<p>Esquema SQL Server (database/schema.sql) · OrdenServicio.cs
+(TallerMecanicoApp/Models/OrdenServicio.cs) · ReportesRepository.cs
+(TallerMecanicoApp/Repositories/ReportesRepository.cs)</p>
+</aside><footer>AutoFix Pro　 /　 Estructura de Datos　　 7 / 10</footer></section><section><article><h1>Diagrama entidad–relación</h1><svg width="966pt" height="310pt"
+ viewBox="0.00 0.00 966.00 310.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 306)">
+<title>G</title>
+<!-- Clientes -->
+<g id="node1" class="node">
+<title>Clientes</title>
+<polygon fill="#deede6" stroke="#6a998e" points="108,-138 0,-138 0,-94 108,-94 108,-138"/>
+<text text-anchor="middle" x="54" y="-121.2" font-family="Arial" font-size="16.00">Clientes</text>
+<text text-anchor="middle" x="54" y="-103.2" font-family="Arial" font-size="16.00">PK ClienteID</text>
+</g>
+<!-- Vehiculos -->
+<g id="node2" class="node">
+<title>Vehiculos</title>
+<polygon fill="#deede6" stroke="#6a998e" points="259,-147 140,-147 140,-85 259,-85 259,-147"/>
+<text text-anchor="middle" x="199.5" y="-130.2" font-family="Arial" font-size="16.00">Vehiculos</text>
+<text text-anchor="middle" x="199.5" y="-112.2" font-family="Arial" font-size="16.00">PK VehiculoID</text>
+<text text-anchor="middle" x="199.5" y="-94.2" font-family="Arial" font-size="16.00">FK ClienteID</text>
+</g>
+<!-- Clientes&#45;&gt;Vehiculos -->
+<g id="edge1" class="edge">
+<title>Clientes&#45;&gt;Vehiculos</title>
+<path fill="none" stroke="#356b61" d="M108.03,-116C115.08,-116 122.4,-116 129.67,-116"/>
+<polygon fill="#356b61" stroke="#356b61" points="129.9,-119.5 139.9,-116 129.9,-112.5 129.9,-119.5"/>
+</g>
+<!-- OrdenesServicio -->
+<g id="node3" class="node">
+<title>OrdenesServicio</title>
+<polygon fill="#deede6" stroke="#6a998e" points="453.5,-147 316.5,-147 316.5,-85 453.5,-85 453.5,-147"/>
+<text text-anchor="middle" x="385" y="-130.2" font-family="Arial" font-size="16.00">OrdenesServicio</text>
+<text text-anchor="middle" x="385" y="-112.2" font-family="Arial" font-size="16.00">PK OrdenID</text>
+<text text-anchor="middle" x="385" y="-94.2" font-family="Arial" font-size="16.00">FK VehiculoID</text>
+</g>
+<!-- Vehiculos&#45;&gt;OrdenesServicio -->
+<g id="edge2" class="edge">
+<title>Vehiculos&#45;&gt;OrdenesServicio</title>
+<path fill="none" stroke="#356b61" d="M259.07,-116C274.04,-116 290.37,-116 306.14,-116"/>
+<polygon fill="#356b61" stroke="#356b61" points="306.41,-119.5 316.41,-116 306.41,-112.5 306.41,-119.5"/>
+</g>
+<!-- OrdenFallas -->
+<g id="node4" class="node">
+<title>OrdenFallas</title>
+<polygon fill="#deede6" stroke="#6a998e" points="698,-245 560,-245 560,-147 698,-147 698,-245"/>
+<text text-anchor="middle" x="629" y="-228.2" font-family="Arial" font-size="16.00">OrdenFallas</text>
+<text text-anchor="middle" x="629" y="-210.2" font-family="Arial" font-size="16.00">PK OrdenFallaID</text>
+<text text-anchor="middle" x="629" y="-192.2" font-family="Arial" font-size="16.00">FK OrdenID</text>
+<text text-anchor="middle" x="629" y="-174.2" font-family="Arial" font-size="16.00">FK SistemaID</text>
+<text text-anchor="middle" x="629" y="-156.2" font-family="Arial" font-size="16.00">FK TipoFallaID</text>
+</g>
+<!-- OrdenesServicio&#45;&gt;OrdenFallas -->
+<g id="edge3" class="edge">
+<title>OrdenesServicio&#45;&gt;OrdenFallas</title>
+<path fill="none" stroke="#356b61" d="M453.73,-138.39C483.76,-148.32 519.27,-160.06 550.37,-170.34"/>
+<polygon fill="#356b61" stroke="#356b61" points="549.27,-173.66 559.86,-173.48 551.47,-167.01 549.27,-173.66"/>
+</g>
+<!-- OrdenManoObra -->
+<g id="node7" class="node">
+<title>OrdenManoObra</title>
+<polygon fill="#deede6" stroke="#6a998e" points="958,-140 779,-140 779,-60 958,-60 958,-140"/>
+<text text-anchor="middle" x="868.5" y="-123.2" font-family="Arial" font-size="16.00">OrdenManoObra</text>
+<text text-anchor="middle" x="868.5" y="-105.2" font-family="Arial" font-size="16.00">PK OrdenManoObraID</text>
+<text text-anchor="middle" x="868.5" y="-87.2" font-family="Arial" font-size="16.00">FK OrdenID</text>
+<text text-anchor="middle" x="868.5" y="-69.2" font-family="Arial" font-size="16.00">FK OrdenFallaID</text>
+</g>
+<!-- OrdenesServicio&#45;&gt;OrdenManoObra -->
+<g id="edge6" class="edge">
+<title>OrdenesServicio&#45;&gt;OrdenManoObra</title>
+<path fill="none" stroke="#356b61" d="M453.71,-113.75C535.81,-111.02 674.83,-106.4 768.84,-103.28"/>
+<polygon fill="#356b61" stroke="#356b61" points="769.06,-106.77 778.93,-102.94 768.82,-99.78 769.06,-106.77"/>
+</g>
+<!-- OrdenRefacciones -->
+<g id="node8" class="node">
+<title>OrdenRefacciones</title>
+<polygon fill="#deede6" stroke="#6a998e" points="956,-251 781,-251 781,-153 956,-153 956,-251"/>
+<text text-anchor="middle" x="868.5" y="-234.2" font-family="Arial" font-size="16.00">OrdenRefacciones</text>
+<text text-anchor="middle" x="868.5" y="-216.2" font-family="Arial" font-size="16.00">PK OrdenRefaccionID</text>
+<text text-anchor="middle" x="868.5" y="-198.2" font-family="Arial" font-size="16.00">FK OrdenID</text>
+<text text-anchor="middle" x="868.5" y="-180.2" font-family="Arial" font-size="16.00">FK OrdenFallaID</text>
+<text text-anchor="middle" x="868.5" y="-162.2" font-family="Arial" font-size="16.00">FK RefaccionID</text>
+</g>
+<!-- OrdenesServicio&#45;&gt;OrdenRefacciones -->
+<g id="edge7" class="edge">
+<title>OrdenesServicio&#45;&gt;OrdenRefacciones</title>
+<path fill="none" stroke="#356b61" d="M453.73,-117.49C542.63,-119.99 693.63,-126.29 747,-141 755.12,-143.24 763.34,-146.05 771.47,-149.23"/>
+<polygon fill="#356b61" stroke="#356b61" points="770.37,-152.56 780.95,-153.12 773.03,-146.09 770.37,-152.56"/>
+</g>
+<!-- MantenimientosRealizados -->
+<g id="node10" class="node">
+<title>MantenimientosRealizados</title>
+<polygon fill="#deede6" stroke="#6a998e" points="747,-80 511,-80 511,0 747,0 747,-80"/>
+<text text-anchor="middle" x="629" y="-63.2" font-family="Arial" font-size="16.00">MantenimientosRealizados</text>
+<text text-anchor="middle" x="629" y="-45.2" font-family="Arial" font-size="16.00">PK MantenimientoRealizadoID</text>
+<text text-anchor="middle" x="629" y="-27.2" font-family="Arial" font-size="16.00">FK OrdenID</text>
+<text text-anchor="middle" x="629" y="-9.2" font-family="Arial" font-size="16.00">FK MantenimientoID</text>
+</g>
+<!-- OrdenesServicio&#45;&gt;MantenimientosRealizados -->
+<g id="edge11" class="edge">
+<title>OrdenesServicio&#45;&gt;MantenimientosRealizados</title>
+<path fill="none" stroke="#356b61" d="M453.73,-94.73C468.58,-90.07 484.76,-84.99 501.08,-79.86"/>
+<polygon fill="#356b61" stroke="#356b61" points="502.21,-83.17 510.7,-76.84 500.11,-76.49 502.21,-83.17"/>
+</g>
+<!-- OrdenFallas&#45;&gt;OrdenManoObra -->
+<g id="edge8" class="edge">
+<title>OrdenFallas&#45;&gt;OrdenManoObra</title>
+<path fill="none" stroke="#356b61" stroke-dasharray="5,2" d="M698.06,-168.49C720.2,-159.54 745.24,-149.42 769.15,-139.76"/>
+<polygon fill="#356b61" stroke="#356b61" points="770.64,-142.93 778.6,-135.94 768.01,-136.44 770.64,-142.93"/>
+</g>
+<!-- OrdenFallas&#45;&gt;OrdenRefacciones -->
+<g id="edge9" class="edge">
+<title>OrdenFallas&#45;&gt;OrdenRefacciones</title>
+<path fill="none" stroke="#356b61" stroke-dasharray="5,2" d="M698.06,-197.72C720.71,-198.29 746.38,-198.94 770.78,-199.56"/>
+<polygon fill="#356b61" stroke="#356b61" points="770.69,-203.06 780.78,-199.81 770.87,-196.06 770.69,-203.06"/>
+</g>
+<!-- SistemasAutomotrices -->
+<g id="node5" class="node">
+<title>SistemasAutomotrices</title>
+<polygon fill="#deede6" stroke="#6a998e" points="474,-268 296,-268 296,-224 474,-224 474,-268"/>
+<text text-anchor="middle" x="385" y="-251.2" font-family="Arial" font-size="16.00">SistemasAutomotrices</text>
+<text text-anchor="middle" x="385" y="-233.2" font-family="Arial" font-size="16.00">PK SistemaID</text>
+</g>
+<!-- SistemasAutomotrices&#45;&gt;OrdenFallas -->
+<g id="edge4" class="edge">
+<title>SistemasAutomotrices&#45;&gt;OrdenFallas</title>
+<path fill="none" stroke="#356b61" d="M474.05,-227.81C498.88,-222.68 525.7,-217.14 549.9,-212.14"/>
+<polygon fill="#356b61" stroke="#356b61" points="550.66,-215.55 559.74,-210.1 549.24,-208.7 550.66,-215.55"/>
+</g>
+<!-- TiposFalla -->
+<g id="node6" class="node">
+<title>TiposFalla</title>
+<polygon fill="#deede6" stroke="#6a998e" points="447,-211 323,-211 323,-167 447,-167 447,-211"/>
+<text text-anchor="middle" x="385" y="-194.2" font-family="Arial" font-size="16.00">TiposFalla</text>
+<text text-anchor="middle" x="385" y="-176.2" font-family="Arial" font-size="16.00">PK TipoFallaID</text>
+</g>
+<!-- TiposFalla&#45;&gt;OrdenFallas -->
+<g id="edge5" class="edge">
+<title>TiposFalla&#45;&gt;OrdenFallas</title>
+<path fill="none" stroke="#356b61" d="M447.07,-190.77C478.16,-191.67 516.31,-192.77 549.55,-193.73"/>
+<polygon fill="#356b61" stroke="#356b61" points="549.6,-197.23 559.69,-194.02 549.8,-190.24 549.6,-197.23"/>
+</g>
+<!-- Inventario -->
+<g id="node9" class="node">
+<title>Inventario</title>
+<polygon fill="#deede6" stroke="#6a998e" points="694,-302 564,-302 564,-258 694,-258 694,-302"/>
+<text text-anchor="middle" x="629" y="-285.2" font-family="Arial" font-size="16.00">Inventario</text>
+<text text-anchor="middle" x="629" y="-267.2" font-family="Arial" font-size="16.00">PK RefaccionID</text>
+</g>
+<!-- Inventario&#45;&gt;OrdenRefacciones -->
+<g id="edge10" class="edge">
+<title>Inventario&#45;&gt;OrdenRefacciones</title>
+<path fill="none" stroke="#356b61" d="M694.27,-266.55C711.54,-262.41 730.12,-257.49 747,-252 754.97,-249.41 763.16,-246.52 771.33,-243.48"/>
+<polygon fill="#356b61" stroke="#356b61" points="772.8,-246.67 780.91,-239.84 770.31,-240.12 772.8,-246.67"/>
+</g>
+<!-- CatalogoMantenimiento -->
+<g id="node11" class="node">
+<title>CatalogoMantenimiento</title>
+<polygon fill="#deede6" stroke="#6a998e" points="479,-62 291,-62 291,-18 479,-18 479,-62"/>
+<text text-anchor="middle" x="385" y="-45.2" font-family="Arial" font-size="16.00">CatalogoMantenimiento</text>
+<text text-anchor="middle" x="385" y="-27.2" font-family="Arial" font-size="16.00">PK MantenimientoID</text>
+</g>
+<!-- CatalogoMantenimiento&#45;&gt;MantenimientosRealizados -->
+<g id="edge12" class="edge">
+<title>CatalogoMantenimiento&#45;&gt;MantenimientosRealizados</title>
+<path fill="none" stroke="#356b61" d="M479.22,-40C486.2,-40 493.3,-40 500.44,-40"/>
+<polygon fill="#356b61" stroke="#356b61" points="500.91,-43.5 510.91,-40 500.91,-36.5 500.91,-43.5"/>
+</g>
+</g>
+</svg>
+<p><strong>PK</strong> · Llave primaria. <strong>FK</strong> · Llave
+foránea. <strong>1:N</strong> · Uno a muchos. Cada padre puede tener
+cero o más registros hijos.</p>
+<p>La línea discontinua indica que asociar el costo a una falla es
+opcional.</p>
+</article><aside><p>El recorrido principal es
+<code>Clientes → Vehiculos → OrdenesServicio</code>. La orden reúne
+fallas, trabajos, piezas y mantenimientos realizados. Una línea de mano
+de obra o refacción siempre pertenece a una orden y puede vincularse con
+una falla específica. En ambos casos, la llave compuesta
+<code>(OrdenID, OrdenFallaID)</code> garantiza que la falla pertenezca a
+la misma orden. El vehículo del historial de mantenimiento se obtiene
+por la orden y el catálogo aplica sus reglas por coincidencia de marca y
+modelo.</p>
+<p>Llaves y restricciones en schema.sql (database/schema.sql) · <a
+href="https://mermaid.js.org/syntax/entityRelationshipDiagram.html">Notación
+ER de Mermaid</a></p>
+</aside><footer>AutoFix Pro　 /　 Estructura de Datos　　 8 / 10</footer></section><section><article><h1>Desarrollo y pruebas</h1><p><strong>Desarrollo iterativo e incremental</strong></p>
+<ol type="1">
+<li>Auditoría del proyecto y definición de necesidades.</li>
+<li>Ajuste del esquema a SQL Server y centralización de la
+conexión.</li>
+<li>Implementación del flujo de órdenes e inventario con
+transacciones.</li>
+<li>Construcción del análisis en memoria y verificación de la
+interfaz.</li>
+</ol>
+<p><strong>Capas desacopladas</strong> · WinForms,
+<code>Repositories/</code> y <code>Services/</code>.<br />
+<strong>Control de versiones</strong> · Git y GitHub.<br />
+<strong>Pruebas</strong> · Escenarios repetibles con
+<code>DatosMockService</code> y verificación en LocalDB.</p>
+</article><aside><p>Cada etapa dejó una parte comprobable. Primero se revisó la
+arquitectura y se ajustó el esquema inicial. Luego se conectaron las
+órdenes y el inventario y se añadieron los reportes sobre el mismo
+modelo de datos. Git y GitHub permitieron registrar los cambios por
+etapas.</p>
+<p>En las pruebas normales se revisó el alta de una orden, la recepción
+FIFO y la exportación. Como casos límite se comprobó el periodo sin
+entregas y la aceptación de un kilometraje igual al último. Entre los
+casos de error se cubrieron el kilometraje regresivo, la entrega sin
+diagnóstico y el intento de cerrar una orden ya entregada.
+<code>DatosMockService</code> permite repetir una demostración de costos
+y alertas con los mismos resultados.</p>
+<p>DatosMockService.cs (TallerMecanicoApp/Services/DatosMockService.cs)
+· Manual de reproducción y pruebas (DOCUMENTACION_ENTREGA.md)</p>
+</aside><footer>AutoFix Pro　 /　 Estructura de Datos　　 9 / 10</footer></section><section><article><h1>Resultados y conclusiones</h1><ul>
+<li><strong>Trazabilidad</strong> · Cada orden conserva el detalle de
+fallas, trabajos y piezas usadas.</li>
+<li><strong>Integridad</strong> · Las transacciones y validaciones
+previenen el stock negativo y el doble cierre.</li>
+<li><strong>Eficiencia</strong> · Los diccionarios reducen recorridos
+repetidos, las colas respetan el orden de atención y la búsqueda binaria
+localiza el corte de alertas.</li>
+<li><strong>Prevención</strong> · El historial permite programar el
+siguiente servicio antes de que aparezca una falla.</li>
+</ul>
+<p><strong>Datos de prueba</strong> · Dos órdenes suman $1,800.00, con
+un promedio de $900.00. Al Toyota le faltan 200 km para la revisión de
+enfriamiento.</p>
+</article><aside><p>En los datos de prueba, dos órdenes entregadas suman <strong><span
+class="math inline">1, 800.00 * *, <em>c</em><em>o</em><em>n</em><em>u</em><em>n</em><em>p</em><em>r</em><em>o</em><em>m</em><em>e</em><em>d</em><em>i</em><em>o</em><em>d</em><em>e</em> * *</span>900.00</strong>.
+El Toyota de demostración registra <strong>39,800 km</strong> y tiene
+una revisión de enfriamiento programada a los <strong>40,000
+km</strong>, por lo que el sistema avisa que faltan <strong>200
+km</strong>. Podemos seguir esas cifras desde los modelos hasta el
+reporte exportado.</p>
+<p>La base relacional preserva el dato y sus vínculos. Las estructuras
+en memoria permiten consultarlo, ordenar el trabajo y calcular qué
+requiere atención. Su aplicación se puede demostrar en tareas concretas
+del taller, desde recibir la primera refacción pendiente hasta ubicar el
+siguiente servicio por kilometraje.</p>
+</aside><footer>AutoFix Pro　 /　 Estructura de Datos　　 10 / 10</footer></section></main><nav><button onclick="go(-1)">←</button> <button onclick="notes()">Notas</button> <button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">Pantalla completa</button> <button onclick="go(1)">→</button></nav><dialog><button onclick="d.close()">Cerrar</button><h2>Notas para exponer</h2><div></div></dialog><script>
+const slides=[...document.querySelectorAll('section')],d=document.querySelector('dialog');let i=0;
+function go(n){slides[i].className='';i=Math.min(9,Math.max(0,i+n));slides[i].className='active'}
+function notes(){d.querySelector('div').innerHTML=slides[i].querySelector('aside').innerHTML;d.showModal()}
+function resize(){document.querySelector('main').style.transform='translate(-50%,-50%) scale('+Math.min(innerWidth/1440,(innerHeight-85)/810)+')'}
+slides.forEach(s=>{s.className='active';let a=s.querySelector('article');if(a.offsetHeight>675)a.style.transform='scale('+675/a.offsetHeight+')';s.className=''})
+onresize=resize;resize();go(0);document.onkeydown=e=>{if(d.open)return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();go(1)}if(['ArrowLeft','PageUp'].includes(e.key))go(-1);if(e.key==='n')notes()}
+</script></html>
